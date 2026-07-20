@@ -99,54 +99,37 @@
   }
   .greet .tagline{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:14px}
 
-  /* ---------- service grid ---------- */
-  .grid{
-    position:relative;z-index:2;display:grid;gap:22px;margin-top:54px;
-    grid-template-columns:1fr 1fr 1fr;align-items:start;
-  }
-  .card{
+  /* ---------- featured: AI Creative System ---------- */
+  .feature{
+    position:relative;z-index:2;margin-top:54px;text-align:left;
     background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
     border:1px solid var(--glass-brd);border-radius:var(--r);
-    box-shadow:0 20px 50px -30px rgba(30,32,46,0.35);
-    padding:24px;position:relative;overflow:hidden;
-    transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;
+    box-shadow:0 30px 70px -34px rgba(30,32,46,.4);
+    padding:clamp(28px,5vw,52px);overflow:hidden;
   }
-  .card:hover{transform:translateY(-8px);box-shadow:0 34px 60px -30px rgba(30,32,46,0.45)}
-
-  .svc{display:flex;flex-direction:column;min-height:380px;cursor:pointer}
-  .svc.side{margin-top:44px}         /* stagger: middle card rides higher */
-  .svc .top{display:flex;align-items:flex-start;justify-content:space-between}
+  .feature-top{display:flex;align-items:center;justify-content:space-between}
   .idx{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+  .feature-badge{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:#fff;padding:7px 14px;border-radius:100px}
+  .feature-body{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:28px}
+  .feature h2{font-weight:600;letter-spacing:-.015em;line-height:1.05;font-size:clamp(30px,4.4vw,50px)}
+  .feature-copy>p{margin-top:16px;font-size:15px;line-height:1.7;color:var(--sub);max-width:440px}
+  .feature-list{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+  .feature-list li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink);line-height:1.5}
+  .feature-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);margin-top:7px;flex:none}
+  .feature .showme{margin-top:30px}
+  .feature-visual{min-height:220px;display:flex;align-items:center;justify-content:center}
+  .feature-visual svg{width:100%;max-width:360px}
+
+  /* arrow (reused by add-on strip) */
   .arrow{
     width:38px;height:38px;border-radius:50%;flex:none;
     border:1px solid var(--line);background:rgba(255,255,255,0.5);
     display:grid;place-items:center;transition:.3s;color:var(--ink);
   }
   .arrow svg{width:14px;height:14px;transition:.3s}
-  .card:hover .arrow{background:var(--ink);border-color:var(--ink);color:#fff}
-  .card:hover .arrow svg{transform:translate(1px,-1px)}
-  .svc h3{
-    font-weight:500;text-transform:uppercase;letter-spacing:.005em;
-    font-size:clamp(24px,2.4vw,30px);line-height:1.02;color:var(--ink);
-  }
-  .svc .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  @keyframes playpulse{0%,100%{box-shadow:0 0 0 0 rgba(35,35,45,.25)}50%{box-shadow:0 0 0 14px rgba(35,35,45,0)}}
 
-  /* --- illustration space at top of each card --- */
-  .art{flex:1;min-height:130px;display:flex;align-items:center;justify-content:center;margin:20px 0 22px;position:relative}
-
-  /* graphic design: fanned swatches */
-  .art-gd .tile{
-    position:absolute;width:58px;height:76px;border-radius:10px;left:50%;top:50%;
-    box-shadow:0 10px 24px -12px rgba(30,32,46,.4);
-    animation:bob 5s ease-in-out infinite alternate;
-  }
-  .art-gd .t1{background:var(--ink);transform:translate(-50%,-50%) rotate(-18deg) translateX(-42px)}
-  .art-gd .t2{background:#8a8f9a;transform:translate(-50%,-50%) rotate(-6deg) translateX(-14px);animation-delay:-1.2s}
-  .art-gd .t3{background:#fff;border:1px solid var(--line);transform:translate(-50%,-50%) rotate(6deg) translateX(14px);animation-delay:-2.4s}
-  .art-gd .t4{background:#c9ccd3;transform:translate(-50%,-50%) rotate(18deg) translateX(42px);animation-delay:-3.6s}
-  @keyframes bob{0%{margin-top:0}100%{margin-top:-10px}}
-
-  /* ai: node network */
+  /* ai: node network (used here and reused on the AI service page) */
   .art-ai svg{width:82%;height:auto;overflow:visible}
   .art-ai .wire{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 7;animation:dashflow 3.2s linear infinite;opacity:.7}
   .art-ai .wire.hot{stroke:var(--ink)}
@@ -155,26 +138,24 @@
   .art-ai .core{fill:var(--ink);animation:corepulse 2.4s ease-in-out infinite}
   @keyframes corepulse{0%,100%{opacity:1}50%{opacity:.45}}
 
-  /* video: play button + timeline bars */
-  .art-ve{flex-direction:column;gap:18px}
-  .art-ve .play{
-    width:54px;height:54px;border-radius:50%;background:var(--ink);position:relative;
-    animation:playpulse 2.6s ease-in-out infinite;
+  /* ---------- also available strip ---------- */
+  .addon-head{margin-top:66px;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .addon-strip{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:18px auto 0}
+  .addon{
+    display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;
+    background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--glass-brd);border-radius:16px;
+    box-shadow:0 14px 34px -24px rgba(30,32,46,.35);
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
   }
-  .art-ve .play::after{
-    content:"";position:absolute;left:55%;top:50%;transform:translate(-50%,-50%);
-    border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;
-  }
-  @keyframes playpulse{0%,100%{box-shadow:0 0 0 0 rgba(35,35,45,.25)}50%{box-shadow:0 0 0 14px rgba(35,35,45,0)}}
-  .art-ve .bars{display:flex;gap:5px;align-items:flex-end;height:26px}
-  .art-ve .bars i{width:5px;border-radius:3px;background:var(--muted);animation:eq 1.4s ease-in-out infinite alternate}
-  .art-ve .bars i:nth-child(1){height:40%}
-  .art-ve .bars i:nth-child(2){height:90%;animation-delay:-.2s;background:var(--ink)}
-  .art-ve .bars i:nth-child(3){height:60%;animation-delay:-.4s}
-  .art-ve .bars i:nth-child(4){height:100%;animation-delay:-.6s}
-  .art-ve .bars i:nth-child(5){height:50%;animation-delay:-.8s;background:var(--ink)}
-  .art-ve .bars i:nth-child(6){height:75%;animation-delay:-1s}
-  @keyframes eq{to{transform:scaleY(.45)}}
+  .addon:hover{transform:translateY(-4px);box-shadow:0 20px 40px -22px rgba(30,32,46,.42)}
+  .addon:hover .arrow{background:var(--ink);border-color:var(--ink);color:#fff}
+  .addon:hover .arrow svg{transform:translate(1px,-1px)}
+  .addon-ic{width:38px;height:38px;border-radius:11px;flex:none;background:#eceef1;display:grid;place-items:center;color:var(--ink)}
+  .addon-ic svg{width:17px;height:17px}
+  .addon-txt{flex:1;text-align:left}
+  .addon-txt b{display:block;font-size:13.5px;font-weight:600}
+  .addon-txt span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 
   /* ---------- show me ---------- */
   .cta{position:relative;z-index:2;display:flex;justify-content:center;margin-top:52px}
@@ -402,9 +383,9 @@
 
   /* ---------- responsive ---------- */
   @media(max-width:860px){
-    .grid{grid-template-columns:1fr}
-    .svc{min-height:300px}
-    .svc.side{margin-top:0}
+    .feature-body{grid-template-columns:1fr}
+    .feature-visual{order:-1}
+    .addon-strip{grid-template-columns:1fr}
     .ghost{top:120px;font-size:22vw}
     .cs-grid{grid-template-columns:1fr;max-width:340px}
     .minis{grid-template-columns:1fr}
@@ -413,10 +394,10 @@
   }
   @media(prefers-reduced-motion:reduce){
     .rise{opacity:1;transform:none;transition:none}
-    .greet .hi .dot::after,.adot::after,.blob,.art-gd .tile,.art-ai .wire,.art-ai .core,
-    .art-ve .play,.art-ve .bars i,.thumb::after,.reel .bigplay,.flowboard .lane,.flowboard .pulse{animation:none}
+    .greet .hi .dot::after,.adot::after,.blob,.art-ai .wire,.art-ai .core,
+    .thumb::after,.reel .bigplay,.flowboard .lane,.flowboard .pulse{animation:none}
     html{scroll-behavior:auto}
-    .card,.showme,.fcard,.folder .fbody{transition:none}
+    .showme,.fcard,.folder .fbody,.addon{transition:none}
   }
   :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 </style>
@@ -457,34 +438,29 @@
   <header class="greet">
     <p class="hi rise"><span class="dot"></span><span id="greetText">Good evening</span> — nice to meet you</p>
     <h1 class="rise">We're <svg class="mark" viewBox="0 0 184 100" aria-label="G!" role="img"><use href="#glogo"/></svg> Studio.<br>We make brands move.</h1>
-    <p class="tagline rise">Design · AI Systems · Video</p>
+    <p class="tagline rise">Your AI Creative System — Design &amp; Video on demand</p>
   </header>
 
-  <section class="grid">
-    <!-- Graphic Design -->
-    <a class="card svc side rise" href="#graphic-design" aria-label="Graphic Design">
-      <div class="top">
-        <span class="idx">01</span>
-        <span class="arrow">
+  <section class="feature rise">
+    <div class="feature-top">
+      <span class="idx">Featured</span>
+      <span class="feature-badge">The differentiator</span>
+    </div>
+    <div class="feature-body">
+      <div class="feature-copy">
+        <h2>AI Creative System</h2>
+        <p>Your creative team, automated — research, design and ship on repeat, without adding headcount.</p>
+        <ul class="feature-list">
+          <li>Ships a month of content in an afternoon</li>
+          <li>Moodboard → prototype, fully systemized</li>
+          <li>Consistent output that compounds, channel after channel</li>
+        </ul>
+        <a class="showme" href="#ai-creative-system">
+          Explore AI Creative System
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
+        </a>
       </div>
-      <div class="art art-gd" aria-hidden="true">
-        <span class="tile t1"></span><span class="tile t2"></span><span class="tile t3"></span><span class="tile t4"></span>
-      </div>
-      <h3>Graphic<br>Design</h3>
-      <div class="tag">Service 01</div>
-    </a>
-
-    <!-- AI Creative System (raised middle) -->
-    <a class="card svc rise" href="#ai-creative-system" aria-label="AI Creative System">
-      <div class="top">
-        <span class="idx">02</span>
-        <span class="arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-      </div>
-      <div class="art art-ai" aria-hidden="true">
+      <div class="feature-visual art-ai" aria-hidden="true">
         <svg viewBox="0 0 200 110">
           <path class="wire" d="M30 30 C 70 30 70 55 100 55"/>
           <path class="wire hot" d="M100 55 C 130 55 130 25 170 25"/>
@@ -497,26 +473,26 @@
           <circle class="core" cx="100" cy="55" r="7"/>
         </svg>
       </div>
-      <h3>AI Creative<br>System</h3>
-      <div class="tag">Service 02 · The differentiator</div>
-    </a>
-
-    <!-- Video Editing -->
-    <a class="card svc side rise" href="#video-editing" aria-label="Video Editing">
-      <div class="top">
-        <span class="idx">03</span>
-        <span class="arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-      </div>
-      <div class="art art-ve" aria-hidden="true">
-        <span class="play"></span>
-        <span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      </div>
-      <h3>Video<br>Editing</h3>
-      <div class="tag">Service 03</div>
-    </a>
+    </div>
   </section>
+
+  <p class="addon-head rise">Also available</p>
+  <div class="addon-strip rise">
+    <a class="addon" href="#graphic-design">
+      <span class="addon-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="6.5" width="12" height="15" rx="2.5"/><rect x="8.5" y="2.5" width="12" height="15" rx="2.5" fill="#fff"/></svg>
+      </span>
+      <span class="addon-txt"><b>Graphic Design</b><span>Logos · Brand systems</span></span>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
+    <a class="addon" href="#video-editing">
+      <span class="addon-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M10 8.3 16 12 10 15.7Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="addon-txt"><b>Video Editing</b><span>Reels · Motion</span></span>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
+  </div>
 
   <div class="cta">
     <button class="showme rise" onclick="openIntro()">
